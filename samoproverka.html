@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Самопроверка первого лица · Лера Левано</title>
+<meta name="description" content="10 вопросов для собственника и руководителя: сколько у вас ресурса прямо сейчас.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Bad+Script&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.q{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:16px 0;border-bottom:1px solid rgba(226,184,102,.15)}
+.q .n{font:600 26px/1 var(--serif);color:var(--gold)}
+.q p{margin:0;color:var(--w);font-size:16px}
+.ans{display:flex;gap:8px;margin-top:10px}
+.ans button{flex:1;min-height:42px;border-radius:30px;border:1px solid rgba(226,184,102,.4);background:transparent;color:var(--soft);font:600 14px var(--sans);cursor:pointer;transition:.2s}
+.ans button.on{background:var(--gold);color:#14261f;border-color:var(--gold)}
+.bar{height:3px;background:rgba(226,184,102,.18);border-radius:3px;margin-top:18px;position:sticky;top:0;z-index:3}
+.bar span{display:block;height:3px;background:var(--gold);width:0;transition:width .3s;border-radius:3px}
+#res{display:none;margin-top:28px}
+#res.show{display:block;animation:up .5s}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#res .score{font:600 64px/1 var(--serif);color:var(--gold)}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><a href="index.html"><span>← Лера Левано</span></a><img src="img/logo.png" alt="Знак Леры Левано"></div>
+
+  <div class="photo" style="aspect-ratio:1/1">
+    <img src="img/check.jpg" alt="Лера Левано" style="object-position:50% 30%">
+    <div class="cap">
+      <div class="kick">Самопроверка · 2 минуты</div>
+      <h1 style="margin-top:10px;font-size:40px">Вы единственный, кому <i>нельзя устать</i></h1>
+    </div>
+  </div>
+
+  <p style="margin-top:20px">Первые лица редко говорят об усталости вслух: признаться — значит показать слабость. Поэтому её называют «просто загруженностью» и держатся до последнего.</p>
+  <p>Ответьте честно на 10 вопросов. Ответы видите только вы — они никуда не отправляются.</p>
+
+  <div class="bar"><span id="pr"></span></div>
+  <div id="qs"></div>
+
+  <section id="res" class="glass">
+    <div class="kick">Ваш результат</div>
+    <div style="display:flex;align-items:baseline;gap:12px;margin-top:10px"><div class="score" id="sc"></div><div>из 10</div></div>
+    <h2 id="rt" style="font-size:32px;margin-top:8px"></h2>
+    <p id="rx"></p>
+    <p>Я смотрю это глубже — по фото, без созвона и без вашего участия. Записываю голосовое: что вижу и что с этим можно сделать. Если ничего не нужно — так и скажу.</p>
+    <a class="btn" href="https://ig.me/m/lera_levano" target="_blank" rel="noopener">Если вам это близко — напишите мне</a>
+    <a class="btn ghost" href="index.html">Другие материалы</a>
+    <p class="note">Это не медицинская диагностика. Если вас беспокоит здоровье, сон или самочувствие — сначала к врачу.</p>
+  </section>
+
+  <div class="foot"><img src="img/logo.png" alt="">Лера Левано · Всё, что вы пишете, остаётся между нами</div>
+</main>
+<script>
+const Q=[
+ 'Вы просыпаетесь ночью и прокручиваете в голове рабочие разговоры.',
+ 'Важное решение лежит у вас больше двух недель — и вы не можете понять почему.',
+ 'Команда приносит вам только хорошие новости. О плохих вы узнаёте последним.',
+ 'Последний большой результат не обрадовал: вы сразу переключились на следующую цель.',
+ 'Вам не с кем честно обсудить, что на самом деле происходит.',
+ 'Если вы остановитесь на неделю, всё встанет.',
+ 'Вы стали резче с близкими и с командой, хотя раньше такого не было.',
+ 'Вы делаете всё правильно, а дела стоят на месте.',
+ 'Отдых не восстанавливает: через пару дней после отпуска снова пусто.',
+ 'Вы всё чаще спрашиваете себя, ради чего всё это.'
+];
+const R=[
+ [0,3,'Ресурс <i>есть</i>','Вы держите состояние. Сейчас главное — не растратить его: замечайте, что забирает силы, раньше, чем это станет заметно команде.'],
+ [4,6,'Ресурс <i>уходит</i>','Вы ещё справляетесь, но уже на силе воли. Обычно в этой точке решения начинают откладываться, а люди вокруг — подстраиваться под ваше настроение. Самое время посмотреть, куда уходит энергия.'],
+ [7,10,'Вы на <i>резерве</i>','Вы тянете на себе слишком многое и слишком давно. Это не слабость, это цена ответственности первого лица. Решения, принятые в таком состоянии, дорого обходятся — и вам, и делу.']
+];
+const a=Array(Q.length).fill(null), box=document.getElementById('qs');
+Q.forEach((t,i)=>{const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<div class="n">${i+1}</div><div><p>${t}</p><div class="ans"><button data-v="1">Да, про меня</button><button data-v="0">Нет</button></div></div>`;
+ d.querySelectorAll('button').forEach(b=>b.onclick=()=>{a[i]=+b.dataset.v;d.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));upd();
+   const nx=box.children[i+1];if(nx&&a[i+1]===null)setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'center'}),150)});
+ box.appendChild(d)});
+function upd(){const done=a.filter(x=>x!==null).length;document.getElementById('pr').style.width=done*10+'%';
+ if(done===Q.length){const s=a.reduce((p,c)=>p+c,0),r=R.find(x=>s>=x[0]&&s<=x[1]);
+  document.getElementById('sc').textContent=s;document.getElementById('rt').innerHTML=r[2];document.getElementById('rx').textContent=r[3];
+  const el=document.getElementById('res');const first=!el.classList.contains('show');el.classList.add('show');if(first)setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),200)}}
+</script>
+</body>
+</html>
