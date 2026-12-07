@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta charset="utf-8">
+<title>Число ресурса — гайд Леры Левано</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Bad+Script&display=swap" rel="stylesheet">
+<style>
+@page{size:1080px 1350px;margin:0}
+:root{--y:#E2B866;--w:#FFFFFF;--soft:#E7E2D6;--mute:#A8B0A6;--ink:#0c1a15;--wine:#6B1219}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Manrope,sans-serif;color:var(--w);page-break-after:always;break-after:page}
+.pg:last-child{page-break-after:auto;break-after:auto}
+.dark{background:radial-gradient(70% 50% at 88% 8%,rgba(226,170,90,.20),transparent 70%),radial-gradient(60% 55% at 0% 72%,rgba(60,150,110,.20),transparent 70%),linear-gradient(165deg,#173a2f 0%,#10281f 50%,#0b1814 100%)}
+.ph{position:absolute;inset:0;background-size:cover;background-position:center 22%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,17,.45) 0%,rgba(8,22,17,0) 15%,rgba(8,22,17,0) 42%,rgba(8,24,18,.75) 64%,rgba(8,24,18,.96) 100%)}
+.vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 38%,transparent 55%,rgba(4,12,9,.55) 100%)}
+.top{position:absolute;top:60px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center;font:500 26px Manrope;letter-spacing:.04em;color:var(--soft);z-index:3}
+.top .me{display:flex;align-items:center;gap:16px}
+.top img{height:56px}
+.top b{color:var(--y)}
+.body{position:absolute;left:80px;right:80px;top:200px;z-index:3}
+.bottom{position:absolute;left:80px;right:80px;bottom:140px;z-index:3}
+.kick{font:600 26px Manrope;letter-spacing:.22em;text-transform:uppercase;color:var(--y);margin-bottom:24px;display:flex;align-items:center;gap:16px}
+.kick:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--y)}
+h1{font:600 120px/1 "Cormorant Garamond",serif}
+h2{font:600 80px/1.04 "Cormorant Garamond",serif}
+h1 i,h2 i{font-style:italic;color:var(--y);font-weight:500}
+p{font:500 34px/1.45 Manrope;color:var(--soft);margin-top:24px}
+p b{color:var(--w)}
+.hand{font:44px "Bad Script",cursive;color:var(--y);margin-top:28px;transform:rotate(-2deg);transform-origin:left}
+.big{position:absolute;right:-20px;bottom:90px;font:italic 600 560px/1 "Cormorant Garamond";color:rgba(226,184,102,.07)}
+.foot{position:absolute;left:80px;right:80px;bottom:60px;display:flex;justify-content:space-between;font:600 22px Manrope;letter-spacing:.16em;color:var(--mute);z-index:3}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.18);border-radius:28px;padding:30px 34px;margin-top:26px}
+.card h3{font:600 46px/1 "Cormorant Garamond",serif;color:var(--w);display:flex;align-items:baseline;gap:18px}
+.card h3 span{font:italic 600 76px/1 "Cormorant Garamond";color:var(--y)}
+.card p{font-size:28px;margin-top:12px;line-height:1.42}
+.grid{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:26px}
+.grid div{border:1px solid rgba(226,184,102,.35);border-radius:14px;padding:10px 0;text-align:center;font:500 24px Manrope;color:var(--soft)}
+.grid div b{display:block;font:italic 600 40px/1 "Cormorant Garamond";color:var(--y);margin-bottom:6px}
+.calc{font:500 32px/1.55 Manrope;color:var(--soft);margin-top:20px}
+.calc b{color:var(--y);font-weight:700}
+.res{display:inline-block;margin-top:24px;border:1px solid var(--y);border-radius:60px;padding:16px 34px;font:600 34px Manrope;color:var(--w)}
+.res b{color:var(--y)}
+.digits{display:flex;gap:18px;margin-top:26px}
+.digits div{width:120px;height:140px;border-radius:24px;border:1px solid rgba(226,184,102,.55);display:grid;place-items:center;font:italic 600 96px/1 "Cormorant Garamond";color:var(--y);background:rgba(255,255,255,.05)}
+.list{display:grid;gap:16px;margin-top:26px}
+.list div{font:500 32px/1.4 Manrope;color:var(--soft);display:flex;gap:18px}
+.list div:before{content:"✦";color:var(--y)}
+.btn{display:inline-block;margin-top:34px;background:var(--wine);color:#fff;font:600 30px Manrope;letter-spacing:.08em;padding:24px 44px;border-radius:60px;text-decoration:none}
+</style><style>@media screen{html,body{background:#0b1814}body{padding:0 0 20px}.pg{margin:0 auto 14px;box-shadow:0 10px 40px rgba(0,0,0,.4)}.back{display:block;max-width:1080px;margin:0 auto;padding:30px 40px;font:600 30px Manrope,sans-serif;color:#E2B866;text-decoration:none}}@media print{.back{display:none}}</style>
+<script>function fit(){var z=Math.min(1,window.innerWidth/1080);document.body.style.zoom=z}addEventListener("resize",fit);addEventListener("DOMContentLoaded",fit)</script>
+</head><body>
+<a class="back" href="./">← Все ссылки Леры</a>
+
+<!-- 1 обложка -->
+<section class="pg"><div class="ph" style="background-image:url(img/g146.jpg)"></div><div class="vig"></div><div class="shade"></div>
+ <div class="top"><span class="me"><img src="img/symbol-gold.png" alt="">@lera_levano</span><span>гайд</span></div>
+ <div class="bottom"><div class="kick">Гайд Леры Левано</div><h1>Число<br><i>ресурса</i></h1><p>Как вы принимаете финансовые решения — по дате рождения и имени. Расчёт за две минуты.</p></div>
+</section>
+
+<!-- 2 знакомство -->
+<section class="pg dark"><div class="big">Л</div>
+ <div class="top"><span class="me"><img src="img/symbol-gold.png" alt="">@lera_levano</span><span><b>02</b> / 10</span></div>
+ <div class="body"><div class="kick">Давайте знакомиться</div><h2>Лера Левано,<br><i>энергостратег</i></h2>
+ <p>20 лет я служила в госсистеме и судебной системе. Больше 14 лет работаю с состоянием, вниманием и ресурсом людей, у которых много ответственности: собственников, руководителей, людей в погонах.</p>
+ <p>Я не предсказываю будущее. <b>Я часть вашей команды</b>: смотрю то, что не видно ни юристу, ни финансисту, и усиливаю.</p>
+ <div class="hand">Тайна — моя профессия</div></div>
+ <div class="foot"><span>ЛЕРА ЛЕВАНО</span><span>ЧИСЛО РЕСУРСА</span></div>
+</section>
+
+<!-- 3 зачем -->
+<section class="pg"><div class="ph" style="background-image:url(img/g94.jpg)"></div><div class="vig"></div><div class="shade"></div>
+ <div class="top"><span class="me"><img src="img/symbol-gold.png" alt="">@lera_levano</span><span><b>03</b> / 10</span></div>
+ <div class="bottom"><div class="kick">Зачем это первому лицу</div><h2>Ваш <i>финансовый<br>характер</i></h2>
+ <p>Каждое число несёт свою вибрацию. Число ресурса даётся при рождении и остаётся с вами всю жизнь. Оно показывает, <b>где вы сильны, а где теряете</b>: стоит ли рисковать, начинать новое дело, давать взаймы, брать кредит.</p></div>
+</section>
+
+<!-- 4 расчёт -->
+<section class="pg dark">
+ <div class="top"><span class="me"><img src="img/symbol-gold.png" alt="">@lera_levano</span><span><b>04</b> / 10</span></div>
+ <div class="body"><div class="kick">Как рассчитать</div><h2>Имя + <i>число рождения</i></h2>
+ <p>Берём <b>только число</b>, в которое вы родились, не всю дату, и ваше имя. Каждой букве соответствует цифра:</p>
+ <div class="grid">
+  <div><b>1</b>А И С Ъ</div><div><b>2</b>Б Й Т Ы</div><div><b>3</b>В К У Ь</div><div><b>4</b>Г Л Ф Э</div><div><b>5</b>Д М Х Ю</div><div><b>6</b>Е Н Ц Я</div><div><b>7</b>Ё О Ч</div><div><b>8</b>Ж П Ш</div><div><b>9</b>З Р Щ</div>
+ </div>
+ <p>Например, Яна, родилась 12-го:</p>
+ <div class="calc">Я = 6, Н = 6, А = 1<br>Число рождения: 1 + 2 = <b>3</b><br>Складываем: 6 + 6 + 1 + 3 = 16 → 1 + 6 = <b>7</b></div>
+ <div class="res">Число ресурса Яны — <b>7</b></div></div>
+ <div class="foot"><span>ЛЕРА ЛЕВАНО</span><span>ЧИСЛО РЕСУРСА</span></div>
+</section>
+
+<!-- 5 расшифровка 1-3 -->
+<section class="pg dark"><div class="big">1</div>
+ <div class="top"><span class="me"><img src="img/symbol-gold.png" alt="">@lera_levano</span><span><b>05</b> / 10</span></div>
+ <div class="body" style="top:170px"><div class="kick">Расшифровка</div>
+ <div class="card"><h3><span>1</span>Начало</h3><p>Ваше число — про собственное дело. Внезапной удачи не будет: результат приходит через труд, накопление и точность. Берегите и распоряжайтесь ответственно — тогда удача притягивается. Держитесь подальше от азарта.</p></div>
+ <div class="card"><h3><span>2</span>Лёгкий доход</h3><p>Прибыль даётся легко, вы умеете привлекать крупные суммы. Слабое место — удержать: траты без плана. Опора — близкие и правило «крупные суммы отдельно, с собой — только на текущие дела».</p></div>
+ <div class="card"><h3><span>3</span>Везение</h3><p>Одно из самых удачливых чисел. Хорошо работают вклады и долгие вложения, а помощь другим возвращается пользой. Единственный риск — бездействие.</p></div></div>
+ <div class="foot"><span>ЛЕРА ЛЕВАНО</span><span>ЧИСЛО РЕСУРСА</span></div>
+</section>
+
+<!-- 6 расшифровка 4-6 -->
+<section class="pg dark"><div class="big">4</div>
+ <div class="top"><span class="me"><img src="img/symbol-gold.png" alt="">@lera_levano</span><span><b>06</b> / 10</span></div>
+ <div class="body" style="top:170px"><div class="kick">Расшифровка</div>
+ <div class="card"><h3><span>4</span>Стабильность</h3><p>Рост постепенный и надёжный, собственный бизнес прибавляет без рывков. Вы знаете цену крупным суммам и умеете ими распоряжаться. Спонтанной удачи нет — работают чёткие цели и их достижение.</p></div>
+ <div class="card"><h3><span>5</span>Движение</h3><p>Число расходов. Ваш финансовый результат напрямую зависит от настроения и уверенности в себе. Сначала следите за состоянием — потом за бюджетом.</p></div>
+ <div class="card"><h3><span>6</span>Интуиция</h3><p>Одно из самых удачливых чисел — переход между материальным и внутренним миром. Развивая внутренний мир, вы приумножаете. В важных решениях прислушивайтесь к чутью: оно подскажет.</p></div></div>
+ <div class="foot"><span>ЛЕРА ЛЕВАНО</span><span>ЧИСЛО РЕСУРСА</span></div>
+</section>
+
+<!-- 7 расшифровка 7-9 -->
+<section class="pg dark"><div class="big">7</div>
+ <div class="top"><span class="me"><img src="img/symbol-gold.png" alt="">@lera_levano</span><span><b>07</b> / 10</span></div>
+ <div class="body" style="top:170px"><div class="kick">Расшифровка</div>
+ <div class="card"><h3><span>7</span>Риск</h3><p>Вопреки славе «счастливой семёрки», в финансах это непростое число: тянет рисковать крупными суммами. Обходите стороной обещания быстрой прибыли, не берите крупных займов, советуйтесь с опытными людьми.</p></div>
+ <div class="card"><h3><span>8</span>Оборот</h3><p>Число бесконечности. Ваш ресурс должен работать: вкладывайте в развитие, а не копите без цели. Обдуманный риск у вас оправдан.</p></div>
+ <div class="card"><h3><span>9</span>Равновесие</h3><p>Нейтральное число: без резких взлётов и без падений. Ваша сила — золотая середина в расходах и спокойная стабильность.</p></div></div>
+ <div class="foot"><span>ЛЕРА ЛЕВАНО</span><span>ЧИСЛО РЕСУРСА</span></div>
+</section>
+
+<!-- 8 личный код -->
+<section class="pg dark"><div class="big">4</div>
+ <div class="top"><span class="me"><img src="img/symbol-gold.png" alt="">@lera_levano</span><span><b>08</b> / 10</span></div>
+ <div class="body"><div class="kick">Бонус</div><h2>Ваш <i>личный код</i></h2>
+ <p>Четыре цифры из полной даты рождения. Например, 12.06.1996:</p>
+ <div class="calc">День: 1 + 2 = <b>3</b><br>Месяц: 0 + 6 = <b>6</b><br>Год: 1 + 9 + 9 + 6 = 25 → 2 + 5 = <b>7</b><br>Сумма трёх: 3 + 6 + 7 = 16 → 1 + 6 = <b>7</b></div>
+ <div class="digits"><div>3</div><div>6</div><div>7</div><div>7</div></div>
+ <p>Запишите свой код в ежедневник или положите на рабочий стол — чтобы он был перед глазами. Чем чаще вы с ним соприкасаетесь, тем лучше.</p></div>
+ <div class="foot"><span>ЛЕРА ЛЕВАНО</span><span>ЧИСЛО РЕСУРСА</span></div>
+</section>
+
+<!-- 9 честно -->
+<section class="pg"><div class="ph" style="background-image:url(img/g158.jpg)"></div><div class="vig"></div><div class="shade"></div>
+ <div class="top"><span class="me"><img src="img/symbol-gold.png" alt="">@lera_levano</span><span><b>09</b> / 10</span></div>
+ <div class="bottom"><div class="kick">Честно</div><h2>Число — <i>не волшебная<br>палочка</i></h2>
+ <p>Оно показывает склонность, а не приговор. Коды — помощники. Без реальных действий и без вашего состояния они не сработают.</p>
+ <div class="hand">Сначала состояние — потом благосостояние</div></div>
+</section>
+
+<!-- 10 призыв -->
+<section class="pg dark"><div class="big">✦</div>
+ <div class="top"><span class="me"><img src="img/symbol-gold.png" alt="">@lera_levano</span><span><b>10</b> / 10</span></div>
+ <div class="body"><div class="kick">Следующий шаг</div><h2>Хотите увидеть <i>больше,<br>чем показывает число?</i></h2>
+ <p>Моя работа начинается с энергоаудита. Вы присылаете свежее фото в полный рост — я смотрю в своём режиме и отвечаю голосом: что вижу и что с этим можно сделать.</p>
+ <div class="list"><div>Без созвонов и вашего участия</div><div>Конфиденциально</div><div>Выбор за вами: тот, кому доверяете, или я</div></div>
+ <a class="btn" href="https://ig.me/m/lera_levano">Написать Лере лично</a>
+ <p style="font-size:26px;margin-top:22px">Instagram @lera_levano · Telegram t.me/leralevano</p></div>
+ <div class="foot"><span>ЛЕРА ЛЕВАНО</span><span>ЧИСЛО РЕСУРСА</span></div>
+</section>
+</body></html>
